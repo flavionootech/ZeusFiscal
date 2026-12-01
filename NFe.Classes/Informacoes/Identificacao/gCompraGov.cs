@@ -22,6 +22,7 @@ namespace NFe.Classes.Informacoes.Identificacao
         // B34
         public tpOperGov tpOperGov { get; set; }
 
+        // BB05
         [XmlElement("refDFeAnt")]
         public List<string> refDFeAnt { get; set; }
     }

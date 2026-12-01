@@ -27,5 +27,12 @@ namespace CTe.Classes.Informacoes.Emitente
         /// Se null, não aparece no xml
         /// </summary>
         public bool CRTSpecified { get { return CRT.HasValue; } }
+
+        public int? tpRegimeIBSCBS { get; set; }
+
+        public bool ShouldSerializetpRegimeIBSCBS()
+        {
+            return tpRegimeIBSCBS.HasValue;
+        }
     }
 }

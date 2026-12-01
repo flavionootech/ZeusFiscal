@@ -38,6 +38,7 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao
         [XmlElement(Order = 7)]
         public gAjusteCompet gAjusteCompet { get; set; }
 
+        // UB115a
         [XmlElement(Order = 8)]
         public gTribSN gTribSN { get; set; }
 

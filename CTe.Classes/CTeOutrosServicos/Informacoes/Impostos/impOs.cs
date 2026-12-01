@@ -22,5 +22,16 @@ namespace CTe.CTeOSDocumento.CTe.CTeOS.Informacoes.Impostos
         public ICMSUFFim ICMSUFFim { get; set; }
 
         public infTribFed infTribFed { get; set; }
+
+        public IBSCBS IBSCBS { get; set; }
+
+        private decimal? _vTotDFe;
+        public decimal? vTotDFe
+        {
+            get { return _vTotDFe.Arredondar(2); }
+            set { _vTotDFe = value.Arredondar(2); }
+        }
+
+        public bool vTotDFeSpecified { get { return vTotDFe.HasValue; } }
     }
 }

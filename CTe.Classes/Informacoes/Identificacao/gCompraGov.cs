@@ -1,5 +1,6 @@
 ﻿using CTe.Classes.Informacoes.Tipos;
 using DFe.Classes;
+using System.Xml.Serialization;
 
 namespace CTe.Classes.Informacoes.Identificacao
 {
@@ -14,6 +15,11 @@ namespace CTe.Classes.Informacoes.Identificacao
             get => _pRedutor.Arredondar(4);
             set => _pRedutor = value.Arredondar(4);
         }
+
+        public int tpOperGov { get; set; }
+
+        [XmlElement("refDFeAnt")]
+        public string[] refDFeAnt { get; set; }
 
     }
 }

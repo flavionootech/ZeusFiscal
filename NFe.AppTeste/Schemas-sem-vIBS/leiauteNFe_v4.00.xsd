@@ -614,6 +614,20 @@ Este campo será obrigatoriamente preenchido com:
 											</xs:restriction>
 										</xs:simpleType>
 									</xs:element>
+									<xs:element name="tpRegimeIBSCBS" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Tipo de Regime de Apuração do IBS e da CBS (NT 2026.005, campo C21a).</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:whiteSpace value="preserve"/>
+												<xs:enumeration value="1"/>
+												<xs:enumeration value="2"/>
+												<xs:enumeration value="3"/>
+												<xs:enumeration value="4"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
 								</xs:sequence>
 							</xs:complexType>
 						</xs:element>
@@ -1041,6 +1055,18 @@ Formato ”CFOP9999”.</xs:documentation>
 														<xs:documentation>Valor bruto do produto ou serviço.</xs:documentation>
 													</xs:annotation>
 												</xs:element>
+												<xs:sequence minOccurs="0">
+													<xs:element name="vUnComLiq" type="TDec_1110v">
+														<xs:annotation>
+															<xs:documentation>Valor Líquido Unitário do Produto ou Serviço (sem tributos)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="vProdLiq" type="TDec_1302">
+														<xs:annotation>
+															<xs:documentation>Valor Líquido do Produto ou Serviço (sem tributos)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
 												<xs:element name="cEANTrib">
 													<xs:annotation>
 														<xs:documentation>GTIN (Global Trade Item Number) da unidade tributável, antigo código EAN ou código de barras</xs:documentation>
@@ -5231,6 +5257,11 @@ Substituição Tributaria;</xs:documentation>
 							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
+									<xs:element name="vProdLiqTot" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor Total Líquido dos Produtos ou Serviços (sem tributos)</xs:documentation>
+										</xs:annotation>
+									</xs:element>
 									<xs:element name="ICMSTot">
 										<xs:annotation>
 											<xs:documentation>Totais referentes ao ICMS</xs:documentation>
