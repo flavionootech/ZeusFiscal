@@ -101,7 +101,14 @@ namespace NFe.Classes.Informacoes.Emitente
         /// </summary>
         public CRT CRT { get; set; }
 
+        public int? tpRegimeIBSCBS { get; set; }
+
         public string ISUFEmit { get; set; }
+
+        public bool ShouldSerializetpRegimeIBSCBS()
+        {
+            return tpRegimeIBSCBS.HasValue;
+        }
 
     }
 }

@@ -39,5 +39,8 @@ namespace NFe.Classes.Informacoes.Total
         /// </summary>
         [XmlElement(Order = 5)]
         public gEstornoCredTotal gEstornoCred { get; set; }
+
+        [XmlElement(Order = 6)]
+        public gTribSNTotal gTribSN { get; set; }
     }
 }

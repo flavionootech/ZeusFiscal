@@ -222,6 +222,8 @@ namespace NFe.Classes.Informacoes.Detalhe
         /// </summary>
         public IndicadorTotal indTot { get; set; }
 
+        public string cAtivSN { get; set; }
+
         /// <summary>
         ///     I18 - Declaração de Importação
         /// </summary>

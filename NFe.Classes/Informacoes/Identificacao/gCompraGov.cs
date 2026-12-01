@@ -1,5 +1,8 @@
 ﻿using NFe.Classes.Informacoes.Identificacao.Tipos;
 
+using System.Collections.Generic;
+using System.Xml.Serialization;
+
 namespace NFe.Classes.Informacoes.Identificacao
 {
     public class gCompraGov
@@ -18,5 +21,8 @@ namespace NFe.Classes.Informacoes.Identificacao
 
         // B34
         public tpOperGov tpOperGov { get; set; }
+
+        [XmlElement("refDFeAnt")]
+        public List<string> refDFeAnt { get; set; }
     }
 }
