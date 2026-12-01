@@ -5,12 +5,20 @@ namespace NFe.Classes.Informacoes.Identificacao
 {
     public enum tpOperGov
     {
-        [Description("Fornecimento")]
+        [Description("Fornecimento com pagamento posterior")]
         [XmlEnum("1")]
         Fornecimento = 1,
 
-        [Description("Recebimento do pagamento, conforme fato gerador do IBS/CBS definido no Art. 10 § 2º")]
+        [Description("Recebimento do pagamento com fornecimento já realizado")]
         [XmlEnum("2")]
         RecebimentoPagamento = 2,
+
+        [Description("Fornecimento com pagamento já realizado")]
+        [XmlEnum("3")]
+        FornecimentoPagamentoRealizado = 3,
+
+        [Description("Recebimento do pagamento com fornecimento posterior")]
+        [XmlEnum("4")]
+        RecebimentoPagamentoFornecimentoPosterior = 4,
     }
 }

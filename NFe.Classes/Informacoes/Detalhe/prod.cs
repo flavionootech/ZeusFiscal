@@ -18,6 +18,8 @@ namespace NFe.Classes.Informacoes.Detalhe
         private decimal _qcom;
         private decimal _qtrib;
         private decimal _vprod;
+        private decimal? _vUnComLiq;
+        private decimal? _vProdLiq;
         private decimal _vUnTrib;
         private decimal? _vFrete;
         private decimal? _vSeg;
@@ -145,6 +147,34 @@ namespace NFe.Classes.Informacoes.Detalhe
         }
 
         /// <summary>
+        ///     I11b - Valor líquido unitário do produto ou serviço, sem tributos.
+        /// </summary>
+        public decimal? vUnComLiq
+        {
+            get { return _vUnComLiq; }
+            set { _vUnComLiq = value.Arredondar(10); }
+        }
+
+        /// <summary>
+        ///     I11c - Valor líquido total do produto ou serviço, sem tributos.
+        /// </summary>
+        public decimal? vProdLiq
+        {
+            get { return _vProdLiq; }
+            set { _vProdLiq = value.Arredondar(2); }
+        }
+
+        public bool ShouldSerializevUnComLiq()
+        {
+            return vUnComLiq.HasValue && vProdLiq.HasValue;
+        }
+
+        public bool ShouldSerializevProdLiq()
+        {
+            return ShouldSerializevUnComLiq();
+        }
+
+        /// <summary>
         ///     I12 - GTIN (Global Trade Item Number) do produto, antigo código EAN ou código de barras
         /// </summary>
         public string cEANTrib
@@ -221,6 +251,11 @@ namespace NFe.Classes.Informacoes.Detalhe
         ///     I17b - Indica se valor do Item (vProd) entra no valor total da NF-e (vProd)
         /// </summary>
         public IndicadorTotal indTot { get; set; }
+
+        /// <summary>
+        ///     I17d - Código de atividade do Simples Nacional
+        /// </summary>
+        public string cAtivSN { get; set; }
 
         /// <summary>
         ///     I18 - Declaração de Importação

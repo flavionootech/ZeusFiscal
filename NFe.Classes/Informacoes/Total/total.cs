@@ -2,7 +2,22 @@ namespace NFe.Classes.Informacoes.Total
 {
     public class total
     {
+        private decimal? _vProdLiqTot;
         private decimal? _vNFTot;
+
+        /// <summary>
+        ///     W01a - Soma dos valores líquidos dos produtos ou serviços, sem tributos.
+        /// </summary>
+        public decimal? vProdLiqTot
+        {
+            get { return _vProdLiqTot; }
+            set { _vProdLiqTot = value.Arredondar(2); }
+        }
+
+        public bool ShouldSerializevProdLiqTot()
+        {
+            return vProdLiqTot.HasValue;
+        }
 
         /// <summary>
         ///     W02 - Grupo Totais referentes ao ICMS

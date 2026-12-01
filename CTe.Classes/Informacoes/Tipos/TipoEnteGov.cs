@@ -24,6 +24,12 @@ namespace CTe.Classes.Informacoes.Tipos
 
         [Description("Município")]
         [XmlEnum("4")]
-        Municipio = 4
+        Municipio = 4,
+
+        [XmlEnum("5")]
+        ConsorcioPublico = 5,
+
+        [XmlEnum("6")]
+        ComiteGestorIbs = 6
     }
 }

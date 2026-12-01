@@ -160,5 +160,7 @@ namespace CTe.CTeOSDocumento.CTe.CTeOS.Informacoes.Identificacao
         }
 
         public string xJust { get; set; }
+
+        public global::CTe.Classes.Informacoes.Identificacao.gCompraGov gCompraGov { get; set; }
     }
 }

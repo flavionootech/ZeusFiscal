@@ -13,14 +13,22 @@ namespace CTe.Classes.Informacoes.Valores
             set { _vTPrest = value.Arredondar(2); }
         }
 
-        [XmlElement("vRec", Order = 1)]
+        [XmlElement("vTPrestLiq", Order = 1)]
+        public decimal? vTPrestLiq { get; set; }
+
+        public bool ShouldSerializevTPrestLiq()
+        {
+            return vTPrestLiq.HasValue;
+        }
+
+        [XmlElement("vRec", Order = 2)]
         public decimal vRec
         {
             get { return _vRec.Arredondar(2); }
             set { _vRec = value.Arredondar(2); }
         }
 
-        [XmlElement("Comp", Order = 2)]
+        [XmlElement("Comp", Order = 3)]
         public List<Comp> Comp { get; set; }
 
         private decimal _vTPrest;

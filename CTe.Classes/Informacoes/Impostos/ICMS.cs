@@ -14,5 +14,12 @@ namespace CTe.Classes.Informacoes.Impostos.Tributacao
         [XmlElement("ICMSOutraUF", typeof(ICMSOutraUF))]
         [XmlElement("ICMSSN", typeof(ICMSSN))]
         public ICMSBasico TipoICMS { get; set; }
+
+        public gICMSPrevistoPagtoAntecip gICMSPrevistoPagtoAntecip { get; set; }
+    }
+
+    public class gICMSPrevistoPagtoAntecip
+    {
+        public decimal vICMSPrevisto { get; set; }
     }
 }

@@ -225,6 +225,8 @@ namespace NFe.Classes.Informacoes.Identificacao
         [XmlElement("NFref")]
         public List<NFref> NFref { get; set; }
 
+        public gCompraGov gCompraGov { get; set; }
+
         public bool ShouldSerializetpNFDebito()
         {
             return tpNFDebito.HasValue;
